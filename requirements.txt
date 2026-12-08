@@ -1,0 +1,7 @@
+openai
+dotenv
+tavily-python
+google-genai
+numpy
+pypdf
+chromadb
