@@ -1,0 +1,106 @@
+{
+    "title": "C++ sorting/binary search and founders of Google, Anthropic.",
+    "updated": "2026-12-09 11:12:06",
+    "message": [
+        {
+            "role": "user",
+            "content": "Hii"
+        },
+        {
+            "role": "assistant",
+            "content": "Hello! How can I assist you today?"
+        },
+        {
+            "role": "user",
+            "content": "what is cpp can you tell me how to use custome sort in that"
+        },
+        {
+            "role": "assistant",
+            "content": "C++ (often called \u201cC\u202fplus\u202fplus\u201d) is a high\u2011performance, compiled language that adds object\u2011oriented, generic, and functional features to the C language.  \n\nTo sort a container with a custom order, use **`std::sort`** (from `<algorithm>`) together with a comparator function or lambda:\n\n```cpp\n#include <algorithm>\n#include <vector>\n#include <iostream>\n\nint main() {\n    std::vector<int> v = {5, 2, 9, 1, 7};\n\n    // Sort descending\n    std::sort(v.begin(), v.end(),\n              [](int a, int b) { return a > b; });\n\n    for (int n : v) std::cout << n << ' ';   // 9 7 5 2 1\n}\n```\n\nThe lambda `[](int a, int b){ return a > b; }` returns `true` when `a` should come before `b`. For more complex objects, compare the desired fields inside the comparator. This approach works for any random\u2011access range (e.g., `std::vector`, `std::array`)."
+        },
+        {
+            "role": "user",
+            "content": "can you teach me how to implement the binary search ?"
+        },
+        {
+            "role": "assistant",
+            "content": "Sure! Binary search finds an element in a **sorted** array in\u202fO(log\u202fn) time by repeatedly halving the search interval.\n\n### C++ implementation (iterative)\n\n```cpp\nint binarySearch(const std::vector<int>& a, int target) {\n    int left = 0, right = static_cast<int>(a.size()) - 1;\n    while (left <= right) {\n        int mid = left + (right - left) / 2;   // avoid overflow\n        if (a[mid] == target) return mid;      // found\n        if (a[mid] < target)  left = mid + 1;  // search right half\n        else                  right = mid - 1; // search left half\n    }\n    return -1;                                 // not found\n}\n```\n\n### How it works\n1. **Initialize** `left`\u202f=\u202f0 and `right`\u202f=\u202flast index.  \n2. Compute `mid`.  \n3. Compare `a[mid]` with `target`.  \n   * If equal \u2192 return `mid`.  \n   * If `a[mid]`\u202f<\u202ftarget \u2192 move `left` to `mid+1`.  \n   * Else \u2192 move `right` to `mid\u20111`.  \n4. Loop until `left > right`. If the loop ends, the target isn\u2019t present.\n\nThe same logic can be written recursively; just return the index or `-1` from each call. Remember the array must be **sorted** beforehand."
+        },
+        {
+            "role": "user",
+            "content": "who is sachine tendulkar?"
+        },
+        {
+            "role": "assistant",
+            "content": "Sachin Tendulkar is a legendary Indian cricketer, widely regarded as one of the greatest batsmen in the history of the sport. He made his international debut at age\u202f16 in 1989 and went on to play 200 Test matches and 463\u202fODIs, scoring 15,921\u202fTest runs and 18,426\u202fODI runs\u2014the highest totals in each format at the time of his retirement in 2013. He holds records for 100 international centuries, 51 Test centuries, and 49\u202fODI centuries. Off the field, Tendulkar is known for his philanthropy, endorsement work, and contributions to cricket development in India."
+        },
+        {
+            "role": "user",
+            "content": "who is founder of google"
+        },
+        {
+            "role": "assistant",
+            "content": "Google was founded by Larry Page and Sergey Brin while they were Ph.D. students at Stanford University. They incorporated Google as a private company in September\u202f1998."
+        },
+        {
+            "role": "user",
+            "content": "who is founder of antropic?"
+        },
+        {
+            "role": "assistant",
+            "tool_calls": [
+                {
+                    "id": "fc_e677978c-1dff-4144-9767-eb820f9371f7",
+                    "type": "function",
+                    "function": {
+                        "name": "search_knowledge_base",
+                        "arguments": "{\"query\":\"founder of Anthropic\"}"
+                    }
+                }
+            ]
+        },
+        {
+            "role": "tool",
+            "tool_call_id": "fc_e677978c-1dff-4144-9767-eb820f9371f7",
+            "content": "<source file=\"POLICYEmployment-and-Hiring-Policy.pdf\" chunk=\"207\">\nis where the \nemployment and hiring policy \ufb01nds an important place in the success of our \norganisation\nFollowing are included in the policy:\nEmployment Contract Types and Work Timings\nEqual Opportunity Employment\nSelection and Recruitment Process\nInduction and Probationary Period\nReferral Policy\nEmployment Contract Types And Work Timings\nBased on work timings, level of expertise and need of the position on a regular or \noccasional basis employees would be grouped under\nFull time employment\nEmployees work at least (numbers of hours) hours per week on an average\nPart time employment\nEmployees wh\n</source>\n\n<source file=\"POLICYEmployment-and-Hiring-Policy.pdf\" chunk=\"209\">\nsidered a part of the regular workforce of the company as \nagainst permanent employees.\nTrainee\nThe company from time to time may at its discretion and need, employ trainees. \nTrainees are eligible for a stipend during the period of training but are not considered \na part of the regular workforce. The trainee does not have the right to employment \nafter the training period nor is obliged to accept employment if offered by the \ncompany\nIn keeping with the adaptive work culture evolving across the world, (Name of the \ncompany) will be rolling out \ufb02exi time and work from home options (This can be\n</source>\n\n<source file=\"POLICYEmployment-and-Hiring-Policy.pdf\" chunk=\"206\">\nat (Name of Company) understand how crucial a role its employees play for the \nprogress of the organisation. We understand how mutually bene\ufb01cial it is to have \nskilled, self motivated and driven individuals who can join hands with us to make this \na progressive journey.\nIt goes without saying that provided the right environment, training and exposure \nleads to increased productivity and employee retention. It therefore becomes \nextremely essential to \ufb01nd the right candidate for any post. This is where the \nemployment and hiring policy \ufb01nds an important place in the success of our \norganisati\n</source>\n\n<source file=\"POLICYEmployment-and-Hiring-Policy.pdf\" chunk=\"216\">\nreferral letter will be issued to the employee and the reward will be payable once the \nnew joinee completes (number of days) of service with our organisation. We will \nensure to ful\ufb01ll our promise on the reward within (period of ful\ufb01llment). Please note \nthat there will/will not be a cap on the number of referrals. When two or more \nemployees make the same referral, the person who made the suggestion \ufb01rst will be \nentitled to the reward. This scheme is open to all employees across all departments. \nIt will be necessary to route all your recommendations through our HR department to \nbe eligi\n</source>\n\n<source file=\"POLICYEmployment-and-Hiring-Policy.pdf\" chunk=\"215\">\nr organisation. This gives the new employees time to \nfamiliarise themselves with the workings of the company. It also gives their \nmanagers, the ability to determine the new entrant\u2019s effectiveness over a reasonable \ntime frame.\nReferral Policy\nIf any of our employees know someone who would be a good \ufb01t for this organisation, \nwe are happy to consider. If the referred candidate is hired, the referring employee \nwill be eligible for (award) based on the cadre of the new recruit in the company. A \nreferral letter will be issued to the employee and the reward will be payable once the \nnew joinee\n</source>"
+        },
+        {
+            "role": "assistant",
+            "content": "I could not find this in the knowledge base."
+        },
+        {
+            "role": "user",
+            "content": "who is founder of antropic copany"
+        },
+        {
+            "role": "assistant",
+            "content": "I could not find this in the knowledge base."
+        },
+        {
+            "role": "user",
+            "content": "who is founder of antropic copany websearch?"
+        },
+        {
+            "role": "assistant",
+            "tool_calls": [
+                {
+                    "id": "fc_772226f4-986b-4a0d-8744-052a6fd97b05",
+                    "type": "function",
+                    "function": {
+                        "name": "web_search",
+                        "arguments": "{\"query\":\"founder of Anthropic\"}"
+                    }
+                }
+            ]
+        },
+        {
+            "role": "tool",
+            "tool_call_id": "fc_772226f4-986b-4a0d-8744-052a6fd97b05",
+            "content": "Title: Dario Amodei\nSnippet: # Dario Amodei\nAmerican AI entrepreneur (born 1983)\n- Born: 1983 (age 42\u201343); San Francisco, California, U.S.\n- Education: California Institute of Technology (attended); Stanford University (BS); Princeton University (MS, PhD)\n- Known for: Co-founder and CEO of Anthropic\n- Spouse: Camilla Clark (m. 2022)\n- Relatives: Daniela Amodei (sister) [...] \nDario Amodei (born 1983) is an American artificial intelligence (AI) researcher, entrepreneur, biophysicist and computational neuroscientist. In 2021, he and his sister Daniela Amodei founded Anthropic, the company behind the large language model series Claude. Before that, he was the vice president of research at OpenAI. At US$965 billion as of May 2026, Anthropic is one of the most valuable AI pure play companies, rivaled by OpenAI. [...] \n## Career\nIn 2021, Dario and his sister, Daniela, founded Anthropic along with five other former senior members of OpenAI including Jared Kaplan and Chris Olah. The Amodei siblings were among those who left OpenAI due to directional differences. In November 2023, the board of directors of OpenAI approached Amodei about replacing Sam Altman and potentially merging the two startups. Amodei declined both offers.\nLink: https://en.wikipedia.org/wiki/Dario_Amodei\n\nTitle: Anthropic Founders: The Seven Co-Founders and Their Control\nSnippet: # Who Founded Anthropic?\nAnthropic was founded in January 2021 by seven people: Dario Amodei, Daniela Amodei, Tom Brown, Jack Clark, Jared Kaplan, Sam McCandlish and Christopher Olah. The company's S-1/A, filed with the SEC on November 17, 2026, names them as its co-founders and says all seven have remained with the company. [...] \n| Co-founder | Role at Anthropic | Earlier role named in the S-1/A |\n|---|---|---|\n| Dario Amodei | Chief Executive Officer, director | Vice President of Research at OpenAI, July 2016 to December 2020 |\n| Daniela Amodei | President, Chairperson | Vice President of Safety and Policy, among other roles, at OpenAI |\n| Tom Brown | Chief Compute Officer | Led the engineering of GPT-3 at OpenAI |\nLink: https://wolf.financial/blog/anthropic-founders\n\nTitle: Anthropic\nSnippet: Close Menu\n\nFacebook   X (Twitter)   Instagram\n\nFacebook   X (Twitter)   Instagram\n\nCompaniesHistory.com\n\nCompaniesHistory.com\n\n# Anthropic\n\nAnthropic is an American artificial intelligence company founded in 2021 by former OpenAI executives Dario and Daniela Amodei. The San Francisco-based public benefit corporation develops Claude, a leading family of large language models. [...] Headquartered in San Francisco, California, Anthropic operates as a private public benefit corporation focused on AI safety research and building reliable, interpretable, and steerable AI systems for enterprise and consumer applications worldwide.\n\n## About Anthropic\n\nSector: Technology\n\nIndustry: Artificial Intelligence\n\nCEO: Dario Amodei\n\nWebsite: anthropic.com\n\nHeadquarters: San Francisco, CA\n\nFounded: 2021\n\nStatus: Private (PBC)\n\n## Anthropic Founders\n\nDario Amodei\n\nCo-Founder & CEO [...] \n## FAQs\nAnthropic was officially founded in January 2021 by Dario and Daniela Amodei along with five other former OpenAI researchers who left due to safety concerns. The company launched its flagship product, Claude AI, to the general public in March 2023.\n\n  Is Anthropic an American company?\nLink: https://www.companieshistory.com/company/anthropic"
+        },
+        {
+            "role": "assistant",
+            "content": "Anthropic was founded in\u202f2021 by Dario\u202fAmodei, his sister Daniela\u202fAmodei, and five former OpenAI researchers (Tom\u202fBrown, Jack\u202fClark, Jared\u202fKaplan, Sam\u202fMcCandlish, and Christopher\u202fOlah)\u3010web\u2011search result 2\u3011."
+        }
+    ]
+}

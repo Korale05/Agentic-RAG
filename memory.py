@@ -30,7 +30,7 @@ def list_chats():
         chats.append(
             {
                 "path" : path,
-                "title" : data.get("title")[:40],
+                "title" : data.get("title"),
                 "updated" : data.get("updated",""),
                 "count" : len(data["message"])
             }

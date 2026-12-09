@@ -3,9 +3,11 @@
 # standard library imports
 
 
+from numpy import choose
 from types import SimpleNamespace
 import os
 from datetime import datetime
+from pathlib import Path
 
 # Third - Party imports
 from openai import OpenAI
@@ -159,7 +161,7 @@ while True :
         print("Have a Grate day !")
         break
     if(command == "/new"):
-        message = [SYSSTEM_MESSAGE]
+        message = SYSSTEM_MESSAGE.copy()
         print("Started a New Chat !")
         chat_file_path = None
         continue
@@ -179,19 +181,38 @@ while True :
         else :
             print("No chat found !")
             continue
-        choice = input("Enter the chat number to Resume?")
-        if choice <= len(chats) and choice.isdigit():
+        choice = input("Enter the chat number to Resume :")
+
+        if choice.isdigit() and int(choice) <= len(chats) :
+            choice = int(choice)
             chat_file_path = chats[choice-1]["path"]
             data = load_chat(chat_file_path)
             if data is None:
                 print("Chat is not able to load due to empty chat")
                 continue
-            message = [SYSSTEM_MESSAGE]+data["message"]
-            print(f"{choice}.{chats['title']} is lodaded..")
+            message = SYSSTEM_MESSAGE.copy()+data["message"]
+            print(f"{choice}.{chats[choice-1]['title']} is lodaded..")
         else :
             print(f"Enter the valid chat no !")
         continue
-        
+    if(command == "/delete"):
+        chats = list_chats()
+        if chats:
+            for i , chat in enumerate(chats):
+                print(f" {i+1} . {chat['title']}")
+        else :
+            print("No chat found !")
+            continue
+        choice = input("Enter the chat number to Delete :")
+        if choice.isdigit() and int(choice) <= len(chats) :
+            choice = int(choice)
+            file_path = Path(chats[choice-1]["path"])
+            file_path.unlink(missing_ok=True)
+            continue
+
+
+
+
         
     label_printed= False
     message.append(
